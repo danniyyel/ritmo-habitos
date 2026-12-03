@@ -1,0 +1,13 @@
+{% extends "registration/base_auth.html" %}
+{% block title %}Entrar · Ritmo{% endblock %}
+{% block content %}
+<form method="post" class="form">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <label>Usuario {{ form.username }}</label>
+  <label>Contraseña {{ form.password }}</label>
+  {% if form.errors %}<p class="error">Usuario o contraseña incorrectos.</p>{% endif %}
+  <button class="btn primary" type="submit">Entrar</button>
+</form>
+<p class="alt">¿Sin cuenta? <a href="{% url 'registro' %}">Crear una</a></p>
+{% endblock %}

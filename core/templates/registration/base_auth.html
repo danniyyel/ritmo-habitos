@@ -1,0 +1,16 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Ritmo{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body class="auth">
+<main class="auth-card">
+  <div class="brand">Ritmo<span>.</span></div>
+  <p class="tagline">Hábitos y entrenamientos, un día a la vez.</p>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
