@@ -124,6 +124,95 @@
     <form method="dialog" class="form" id="f-ent">
       <p class="panel-kicker">Registra tu avance</p>
       <h3 id="ent-dialog-title">Nueva sesión</h3>
+      <label>Ejercicio predefinido
+        <select id="ejercicio-preset">
+          <option value="" selected disabled>Elige un ejercicio (opcional)</option>
+          <optgroup label="Pecho">
+            <option data-tipo="fuerza" value="Press banca con barra">Press banca con barra</option>
+            <option data-tipo="fuerza" value="Press inclinado con barra">Press inclinado con barra</option>
+            <option data-tipo="fuerza" value="Press banca con mancuernas">Press banca con mancuernas</option>
+            <option data-tipo="fuerza" value="Press inclinado con mancuernas">Press inclinado con mancuernas</option>
+            <option data-tipo="fuerza" value="Aperturas con mancuernas">Aperturas con mancuernas</option>
+            <option data-tipo="fuerza" value="Cruce de poleas">Cruce de poleas</option>
+            <option data-tipo="fuerza" value="Fondos en paralelas">Fondos en paralelas</option>
+            <option data-tipo="fuerza" value="Flexiones">Flexiones</option>
+          </optgroup>
+          <optgroup label="Espalda">
+            <option data-tipo="fuerza" value="Peso muerto convencional">Peso muerto convencional</option>
+            <option data-tipo="fuerza" value="Remo con barra">Remo con barra</option>
+            <option data-tipo="fuerza" value="Remo con mancuerna a una mano">Remo con mancuerna a una mano</option>
+            <option data-tipo="fuerza" value="Jalón al pecho">Jalón al pecho</option>
+            <option data-tipo="fuerza" value="Dominadas">Dominadas</option>
+            <option data-tipo="fuerza" value="Remo sentado en polea">Remo sentado en polea</option>
+            <option data-tipo="fuerza" value="Face pull">Face pull</option>
+          </optgroup>
+          <optgroup label="Hombros">
+            <option data-tipo="fuerza" value="Press militar con barra">Press militar con barra</option>
+            <option data-tipo="fuerza" value="Press de hombros con mancuernas">Press de hombros con mancuernas</option>
+            <option data-tipo="fuerza" value="Elevaciones laterales">Elevaciones laterales</option>
+            <option data-tipo="fuerza" value="Elevaciones frontales">Elevaciones frontales</option>
+            <option data-tipo="fuerza" value="Pájaros con mancuernas">Pájaros con mancuernas</option>
+          </optgroup>
+          <optgroup label="Piernas y glúteos">
+            <option data-tipo="fuerza" value="Sentadilla con barra">Sentadilla con barra</option>
+            <option data-tipo="fuerza" value="Sentadilla frontal">Sentadilla frontal</option>
+            <option data-tipo="fuerza" value="Sentadilla goblet con mancuerna">Sentadilla goblet con mancuerna</option>
+            <option data-tipo="fuerza" value="Peso muerto rumano">Peso muerto rumano</option>
+            <option data-tipo="fuerza" value="Zancadas con mancuernas">Zancadas con mancuernas</option>
+            <option data-tipo="fuerza" value="Sentadilla búlgara">Sentadilla búlgara</option>
+            <option data-tipo="fuerza" value="Prensa de piernas">Prensa de piernas</option>
+            <option data-tipo="fuerza" value="Extensión de piernas">Extensión de piernas</option>
+            <option data-tipo="fuerza" value="Curl femoral">Curl femoral</option>
+            <option data-tipo="fuerza" value="Hip thrust">Hip thrust</option>
+            <option data-tipo="fuerza" value="Elevación de pantorrillas">Elevación de pantorrillas</option>
+          </optgroup>
+          <optgroup label="Brazos">
+            <option data-tipo="fuerza" value="Curl de bíceps con barra">Curl de bíceps con barra</option>
+            <option data-tipo="fuerza" value="Curl alterno con mancuernas">Curl alterno con mancuernas</option>
+            <option data-tipo="fuerza" value="Curl martillo">Curl martillo</option>
+            <option data-tipo="fuerza" value="Extensión de tríceps en polea">Extensión de tríceps en polea</option>
+            <option data-tipo="fuerza" value="Extensión de tríceps sobre la cabeza">Extensión de tríceps sobre la cabeza</option>
+            <option data-tipo="fuerza" value="Press francés">Press francés</option>
+          </optgroup>
+          <optgroup label="Abdomen y core">
+            <option data-tipo="fuerza" value="Plancha">Plancha</option>
+            <option data-tipo="fuerza" value="Plancha lateral">Plancha lateral</option>
+            <option data-tipo="fuerza" value="Crunch abdominal">Crunch abdominal</option>
+            <option data-tipo="fuerza" value="Elevación de piernas">Elevación de piernas</option>
+            <option data-tipo="fuerza" value="Pallof press">Pallof press</option>
+          </optgroup>
+          <optgroup label="Cardio">
+            <option data-tipo="cardio" value="Caminata en cinta">Caminata en cinta</option>
+            <option data-tipo="cardio" value="Carrera en cinta">Carrera en cinta</option>
+            <option data-tipo="cardio" value="Bicicleta estática">Bicicleta estática</option>
+            <option data-tipo="cardio" value="Máquina de remo">Máquina de remo</option>
+            <option data-tipo="cardio" value="Elíptica">Elíptica</option>
+            <option data-tipo="cardio" value="Cuerda para saltar">Cuerda para saltar</option>
+          </optgroup>
+          <optgroup label="Movilidad">
+            <option data-tipo="movilidad" value="Estiramiento de cuerpo completo">Estiramiento de cuerpo completo</option>
+            <option data-tipo="movilidad" value="Movilidad de cadera">Movilidad de cadera</option>
+            <option data-tipo="movilidad" value="Movilidad de hombros">Movilidad de hombros</option>
+          </optgroup>
+        </select>
+      </label>
+      <label>Plantilla de rutina
+        <select id="rutina-preset">
+          <option value="" selected disabled>Elige una rutina (opcional)</option>
+          <optgroup label="Fuerza">
+            <option value="empuje">Empuje · pecho, hombros y tríceps</option>
+            <option value="traccion">Tracción · espalda y bíceps</option>
+            <option value="piernas">Piernas y glúteos</option>
+            <option value="cuerpo-completo">Cuerpo completo</option>
+            <option value="core">Core y abdomen</option>
+          </optgroup>
+          <optgroup label="Acondicionamiento">
+            <option value="cardio-intervalos">Cardio por intervalos</option>
+            <option value="movilidad">Movilidad y recuperación</option>
+          </optgroup>
+        </select>
+      </label>
+      <p class="form-hint">Puedes editar los valores sugeridos o escribir tu propio ejercicio en el título.</p>
       <label>Título <input name="titulo" required maxlength="100" placeholder="Ej: Pierna y glúteos"></label>
       <div class="row">
         <label>Tipo
@@ -138,7 +227,7 @@
         <label>Duración (min) <input name="duracion_min" type="number" min="1" max="600" required placeholder="45"></label>
         <label>Intensidad (1–5) <input name="intensidad" type="number" min="1" max="5" value="3" required></label>
       </div>
-      <label>Notas <textarea name="notas" rows="2" placeholder="¿Cómo te sentiste?"></textarea></label>
+      <label>Notas o ejercicios incluidos <textarea name="notas" rows="3" placeholder="¿Cómo te sentiste? Anota cargas o repeticiones."></textarea></label>
       <p class="error" data-err role="alert"></p>
       <div class="actions"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn primary" value="ok">Guardar sesión</button></div>
     </form>

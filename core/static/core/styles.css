@@ -229,7 +229,7 @@ a { color: inherit; }
 .item .body { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: .17rem; }
 .item strong { overflow-wrap: anywhere; font-size: .88rem; font-weight: 650; }
 .item small { color: var(--muted); font-size: .75rem; }
-.item .nota { margin-top: .16rem; font-style: italic; }
+.item .nota { margin-top: .16rem; font-style: italic; white-space: pre-line; }
 .habito { border-left: 3px solid var(--c); }
 .check {
   display: grid;
@@ -304,6 +304,7 @@ dialog::backdrop { background: rgb(25 39 31 / 48%); backdrop-filter: blur(3px); 
 .form { display: flex; flex-direction: column; gap: .85rem; margin: 0; }
 .form h3 { margin: -.55rem 0 .2rem; font-family: var(--display); font-size: 1.55rem; font-weight: 650; letter-spacing: -.05em; }
 .form label { display: flex; flex-direction: column; gap: .33rem; color: #4a5750; font-size: .76rem; font-weight: 600; }
+.form-hint { margin: -.55rem 0 -.1rem; color: var(--muted); font-size: .72rem; }
 .form input, .form select, .form textarea {
   width: 100%;
   min-height: 43px;
