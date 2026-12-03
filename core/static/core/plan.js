@@ -12,7 +12,7 @@
 
   async function cargar() {
     const plan = await (await fetch("/api/plan/", { credentials: "same-origin" })).json();
-    if (plan.plan === "pro") { box.innerHTML = "<strong>Plan Ritmo Pro</strong><span>Habitos ilimitados y estadisticas avanzadas (/api/estadisticas/).</span>"; return; }
+    if (plan.plan === "pro") { box.innerHTML = "<strong>Plan Ritmo Pro</strong><span>Hábitos ilimitados y estadísticas avanzadas.</span>"; return; }
     box.innerHTML = `<strong>Plan gratis</strong><span>${plan.habitos_usados}/${plan.limite_habitos} habitos</span>
       <button type="button" id="btn-pro">Pasar a Pro ${clp(plan.precio_pro)} (Webpay, modo prueba)</button>`;
     document.getElementById("btn-pro").onclick = async () => {
