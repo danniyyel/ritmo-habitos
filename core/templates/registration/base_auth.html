@@ -1,16 +1,37 @@
-{% load static %}<!doctype html>
+{% load static %}
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Ritmo{% endblock %}</title>
-<link rel="stylesheet" href="{% static 'core/styles.css' %}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>{% block title %}Ritmo{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
 </head>
 <body class="auth">
-<main class="auth-card">
-  <div class="brand">Ritmo<span>.</span></div>
-  <p class="tagline">Hábitos y entrenamientos, un día a la vez.</p>
-  {% block content %}{% endblock %}
-</main>
+  <main class="auth-shell">
+    <aside class="auth-aside" aria-label="Bienvenida a Ritmo">
+      <div class="auth-aside-top">
+        <div class="brand brand-light">Ritmo<span>.</span></div>
+        <span class="auth-edition">BIENESTAR, A TU MANERA</span>
+      </div>
+      <div class="auth-aside-copy">
+        <span class="auth-overline">PEQUEÑOS PASOS. GRANDES CAMBIOS.</span>
+        <p class="auth-statement">Haz espacio<br>para <em>sentirte bien.</em></p>
+        <p class="auth-aside-note">Una rutina más consciente empieza con lo que puedes hacer hoy.</p>
+      </div>
+      <div class="auth-aside-bottom">
+        <span class="auth-orbit" aria-hidden="true"><span></span></span>
+        <span>El progreso no necesita prisa.</span>
+      </div>
+    </aside>
+    <section class="auth-content" aria-labelledby="auth-title">
+      <div class="auth-card">
+        <div class="auth-card-brand brand">Ritmo<span>.</span></div>
+        {% block content %}{% endblock %}
+      </div>
+      <p class="auth-footer">Un día a la vez <span aria-hidden="true">·</span> A tu propio ritmo</p>
+    </section>
+  </main>
 </body>
 </html>

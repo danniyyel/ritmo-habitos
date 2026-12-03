@@ -1,14 +1,17 @@
 {% extends "registration/base_auth.html" %}
 {% block title %}Crear cuenta · Ritmo{% endblock %}
 {% block content %}
-<form method="post" class="form">
+<p class="panel-kicker">EMPIEZA CON ALGO PEQUEÑO</p>
+<h1 class="auth-title" id="auth-title">Tu próximo paso.</h1>
+<p class="auth-description">Crea tu cuenta y dale forma a una rutina que sí se siente tuya.</p>
+<form method="post" class="form auth-form">
   {% csrf_token %}
   {% for field in form %}
     <label>{{ field.label }} {{ field }}
       {% for e in field.errors %}<span class="error">{{ e }}</span>{% endfor %}
     </label>
   {% endfor %}
-  <button class="btn primary" type="submit">Crear cuenta</button>
+  <button class="btn primary auth-submit" type="submit">Crear mi cuenta <span aria-hidden="true">→</span></button>
 </form>
-<p class="alt">¿Ya tienes cuenta? <a href="{% url 'login' %}">Entrar</a></p>
+<p class="alt">¿Ya tienes cuenta? <a href="{% url 'login' %}">Entrar <span aria-hidden="true">→</span></a></p>
 {% endblock %}

@@ -1,13 +1,16 @@
 {% extends "registration/base_auth.html" %}
 {% block title %}Entrar · Ritmo{% endblock %}
 {% block content %}
-<form method="post" class="form">
+<p class="panel-kicker">QUÉ BUENO TENERTE DE VUELTA</p>
+<h1 class="auth-title" id="auth-title">Sigue a tu ritmo.</h1>
+<p class="auth-description">Entra para ver tus hábitos y retomar donde lo dejaste.</p>
+<form method="post" class="form auth-form">
   {% csrf_token %}
   {{ form.non_field_errors }}
   <label>Usuario {{ form.username }}</label>
   <label>Contraseña {{ form.password }}</label>
   {% if form.errors %}<p class="error">Usuario o contraseña incorrectos.</p>{% endif %}
-  <button class="btn primary" type="submit">Entrar</button>
+  <button class="btn primary auth-submit" type="submit">Entrar a mi espacio <span aria-hidden="true">→</span></button>
 </form>
-<p class="alt">¿Sin cuenta? <a href="{% url 'registro' %}">Crear una</a></p>
+<p class="alt">¿Primera vez por aquí? <a href="{% url 'registro' %}">Crear una cuenta <span aria-hidden="true">→</span></a></p>
 {% endblock %}

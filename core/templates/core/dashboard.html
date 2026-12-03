@@ -1,84 +1,150 @@
-{% load static %}<!doctype html>
+{% load static %}
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ritmo · {{ user.username }}</title>
-<link rel="stylesheet" href="{% static 'core/styles.css' %}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>Ritmo · {{ user.username }}</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
 </head>
 <body>
-<header class="top">
-  <div class="brand">Ritmo<span>.</span></div>
-  <div class="who">
-    <span>{{ user.username }}</span>
-    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost" type="submit">Salir</button></form>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="stats" id="stats" aria-label="Resumen semanal">
-    <div class="stat"><b id="st-cumpl">–</b><small>cumplimiento semanal</small></div>
-    <div class="stat"><b id="st-racha">–</b><small>mejor racha (días)</small></div>
-    <div class="stat"><b id="st-ses">–</b><small>sesiones esta semana</small></div>
-    <div class="stat"><b id="st-min">–</b><small>minutos esta semana</small></div>
-  </section>
-
-  <div class="grid">
-    <section class="panel">
-      <div class="panel-head"><h2>Hábitos</h2><button class="btn" id="btn-nuevo-habito">+ Nuevo</button></div>
-      <div id="habitos" class="list"></div>
-      <p class="empty" id="habitos-vacio" hidden>Aún no tienes hábitos. Crea el primero.</p>
-    </section>
-
-    <section class="panel">
-      <div class="panel-head"><h2>Minutos por día</h2></div>
-      <div id="chart" class="chart" aria-label="Minutos entrenados en los últimos 7 días"></div>
-    </section>
-
-    <section class="panel wide">
-      <div class="panel-head"><h2>Entrenamientos</h2><button class="btn" id="btn-nuevo-ent">+ Registrar</button></div>
-      <div id="entrenamientos" class="list"></div>
-      <p class="empty" id="ent-vacio" hidden>Todavía no registras entrenamientos.</p>
-    </section>
-  </div>
-</main>
-
-<dialog id="dlg-habito">
-  <form method="dialog" class="form" id="f-habito">
-    <h3>Nuevo hábito</h3>
-    <label>Nombre <input name="nombre" required maxlength="80" placeholder="Ej: Caminar 30 min"></label>
-    <label>Descripción <input name="descripcion" maxlength="200"></label>
-    <label>Meta (días por semana) <input name="meta_semanal" type="number" min="1" max="7" value="5" required></label>
-    <label>Color <input name="color" type="color" value="#e4572e"></label>
-    <p class="error" data-err></p>
-    <div class="actions"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn primary" value="ok">Guardar</button></div>
-  </form>
-</dialog>
-
-<dialog id="dlg-ent">
-  <form method="dialog" class="form" id="f-ent">
-    <h3>Registrar entrenamiento</h3>
-    <label>Título <input name="titulo" required maxlength="100" placeholder="Ej: Pierna y glúteos"></label>
-    <div class="row">
-      <label>Tipo
-        <select name="tipo">
-          <option value="fuerza">Fuerza</option><option value="cardio">Cardio</option>
-          <option value="movilidad">Movilidad / yoga</option><option value="deporte">Deporte</option><option value="otro">Otro</option>
-        </select>
-      </label>
-      <label>Fecha <input name="fecha" type="date" required></label>
+  <header class="top">
+    <a class="brand" href="{% url 'dashboard' %}" aria-label="Ritmo, inicio">Ritmo<span>.</span></a>
+    <div class="who">
+      <span class="user-greeting">Hola, <strong>{{ user.username }}</strong></span>
+      <span class="avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="btn ghost" type="submit">Cerrar sesión</button>
+      </form>
     </div>
-    <div class="row">
-      <label>Duración (min) <input name="duracion_min" type="number" min="1" max="600" required></label>
-      <label>Intensidad (1–5) <input name="intensidad" type="number" min="1" max="5" value="3" required></label>
-    </div>
-    <label>Notas <textarea name="notas" rows="2"></textarea></label>
-    <p class="error" data-err></p>
-    <div class="actions"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn primary" value="ok">Guardar</button></div>
-  </form>
-</dialog>
+  </header>
 
-<script src="{% static 'core/app.js' %}"></script>
-<script src="{% static 'core/plan.js' %}"></script>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Tu espacio de bienestar</p>
+        <h1 id="page-title">Un paso a la vez.<br><span>Un ritmo que es tuyo.</span></h1>
+        <p class="intro-copy">Los pequeños hábitos de hoy construyen la energía de mañana.</p>
+      </div>
+      <div class="intro-note" aria-hidden="true">
+        <span class="note-mark">R.</span>
+        <span>Constancia<br>sobre intensidad</span>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Resumen semanal">
+      <article class="stat stat-highlight">
+        <span class="stat-icon" aria-hidden="true">↗</span>
+        <b id="st-cumpl">–</b>
+        <small>cumplimiento semanal</small>
+        <span class="stat-caption">de tus metas</span>
+      </article>
+      <article class="stat">
+        <span class="stat-icon" aria-hidden="true">⌁</span>
+        <b id="st-racha">–</b>
+        <small>mejor racha</small>
+        <span class="stat-caption">días consecutivos</span>
+      </article>
+      <article class="stat">
+        <span class="stat-icon" aria-hidden="true">◷</span>
+        <b id="st-ses">–</b>
+        <small>sesiones esta semana</small>
+        <span class="stat-caption">entrenamientos</span>
+      </article>
+      <article class="stat">
+        <span class="stat-icon" aria-hidden="true">◎</span>
+        <b id="st-min">–</b>
+        <small>minutos esta semana</small>
+        <span class="stat-caption">en movimiento</span>
+      </article>
+    </section>
+
+    <div class="section-divider">
+      <span class="eyebrow">Tu semana</span>
+      <span class="divider-line" aria-hidden="true"></span>
+      <span class="section-aside">Progreso real, a tu propio paso</span>
+    </div>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="habitos-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">La base de tu progreso</p>
+            <h2 id="habitos-title">Hábitos</h2>
+          </div>
+          <button class="btn" id="btn-nuevo-habito" type="button"><span aria-hidden="true">+</span> Nuevo hábito</button>
+        </div>
+        <div id="habitos" class="list"></div>
+        <p class="empty" id="habitos-vacio" hidden>Aún no tienes hábitos. Crea el primero y empieza a construir tu ritmo.</p>
+      </section>
+
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Movimiento acumulado</p>
+            <h2 id="chart-title">Minutos por día</h2>
+          </div>
+          <span class="period-label">Últimos 7 días</span>
+        </div>
+        <div id="chart" class="chart" aria-label="Minutos entrenados en los últimos 7 días"></div>
+        <div class="chart-legend"><span aria-hidden="true"></span> Minutos de entrenamiento</div>
+      </section>
+
+      <section class="panel wide" aria-labelledby="ent-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Cada sesión cuenta</p>
+            <h2 id="ent-title">Entrenamientos</h2>
+          </div>
+          <button class="btn" id="btn-nuevo-ent" type="button"><span aria-hidden="true">+</span> Registrar sesión</button>
+        </div>
+        <div id="entrenamientos" class="list"></div>
+        <p class="empty" id="ent-vacio" hidden>Todavía no registras entrenamientos. Tu primera sesión te espera.</p>
+      </section>
+    </div>
+    <footer class="footer"><span>Ritmo<span class="brand-dot">.</span></span><span>Encuentra tu constancia.</span></footer>
+  </main>
+
+  <dialog id="dlg-habito" aria-labelledby="habito-dialog-title">
+    <form method="dialog" class="form" id="f-habito">
+      <p class="panel-kicker">Un pequeño compromiso</p>
+      <h3 id="habito-dialog-title">Nuevo hábito</h3>
+      <label>Nombre <input name="nombre" required maxlength="80" placeholder="Ej: Caminar 30 min"></label>
+      <label>Descripción <input name="descripcion" maxlength="200" placeholder="¿Qué te gustaría conseguir?"></label>
+      <label>Meta (días por semana) <input name="meta_semanal" type="number" min="1" max="7" value="5" required></label>
+      <label>Color <input name="color" type="color" value="#668b78"></label>
+      <p class="error" data-err role="alert"></p>
+      <div class="actions"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn primary" value="ok">Guardar hábito</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-ent" aria-labelledby="ent-dialog-title">
+    <form method="dialog" class="form" id="f-ent">
+      <p class="panel-kicker">Registra tu avance</p>
+      <h3 id="ent-dialog-title">Nueva sesión</h3>
+      <label>Título <input name="titulo" required maxlength="100" placeholder="Ej: Pierna y glúteos"></label>
+      <div class="row">
+        <label>Tipo
+          <select name="tipo">
+            <option value="fuerza">Fuerza</option><option value="cardio">Cardio</option>
+            <option value="movilidad">Movilidad / yoga</option><option value="deporte">Deporte</option><option value="otro">Otro</option>
+          </select>
+        </label>
+        <label>Fecha <input name="fecha" type="date" required></label>
+      </div>
+      <div class="row">
+        <label>Duración (min) <input name="duracion_min" type="number" min="1" max="600" required placeholder="45"></label>
+        <label>Intensidad (1–5) <input name="intensidad" type="number" min="1" max="5" value="3" required></label>
+      </div>
+      <label>Notas <textarea name="notas" rows="2" placeholder="¿Cómo te sentiste?"></textarea></label>
+      <p class="error" data-err role="alert"></p>
+      <div class="actions"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn primary" value="ok">Guardar sesión</button></div>
+    </form>
+  </dialog>
+
+  <script src="{% static 'core/app.js' %}"></script>
+  <script src="{% static 'core/plan.js' %}"></script>
 </body>
 </html>
